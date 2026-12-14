@@ -57,7 +57,7 @@ def main() -> None:
         ).iter_errors(data),
         key=lambda e: list(e.path))
     names = [s["name"] for s in steps]
-    expected_names = ["线索预约参观", "前一天确认", "到访登记", "参观",
+    expected_names = ["线索预约参观", "前一天确认", "到访登记", "参观动线",
                       "需求访谈", "录入拜访纪要与下一步", "发送方案"]
     ok = not errors and len(steps) >= 7 and names == expected_names \
         and all(s["responsible_role"] and s["deadline"]

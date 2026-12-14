@@ -1,5 +1,5 @@
-verify run 2026-12-14T09:26:42 python 3.13.14
-[PASS] G1 steps_schema: schema_errors=0 steps=7 names=['线索预约参观', '前一天确认', '到访登记', '参观', '需求访谈', '录入拜访纪要与下一步', '发送方案']
+verify run 2026-12-14T09:30:20 python 3.13.14
+[PASS] G1 steps_schema: schema_errors=0 steps=7 names=['线索预约参观', '前一天确认', '到访登记', '参观动线', '需求访谈', '录入拜访纪要与下一步', '发送方案']
 [PASS] G2 sla_24h_48h: step06=24h step07=48h reminder=0.8
 [PASS] G3 interview_outline: questions=14 (>=12) probes=3 crm_or_decision_notes=24
 [PASS] G4 route_diagram: tour-route.svg: in_order=True; tour-route-rainy.svg: in_order=True; png_ok=True

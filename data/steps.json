@@ -25,7 +25,7 @@
       "sla_hours": null,
       "reminder_offset_ratio": null,
       "required_output": "确认结果记录（已确认 / 改期 / 取消）并同步预约日历",
-      "skip_condition": "未接听：次日到访登记环节当場重复确认；两次未接听且未到访，按 no-show 关闭本次预约并转回招商顾问再预约"
+      "skip_condition": "未接听：次日到访登记环节当场重复确认；两次未接听且未到访，按 no-show 关闭本次预约并转回招商顾问再预约"
     },
     {
       "step_id": "step-03",
@@ -39,7 +39,7 @@
     },
     {
       "step_id": "step-04",
-      "name": "参观",
+      "name": "参观动线",
       "responsible_role": "招商顾问",
       "deadline": "到访登记后立即开始，时长 30-40 分钟",
       "sla_hours": null,
