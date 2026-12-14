@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reception & Tour SOP steps",
+  "type": "object",
+  "required": ["sop", "steps"],
+  "properties": {
+    "sop": {
+      "type": "object",
+      "required": ["sop_id", "name", "roles"],
+      "properties": {
+        "sop_id": {"type": "string", "pattern": "^SOP-[A-Z]+-\\d{3}$"},
+        "name": {"type": "string", "const": "招商接待与参观"},
+        "version": {"type": "string"},
+        "scope_note": {"type": "string"},
+        "roles": {
+          "type": "array",
+          "items": {"type": "string", "enum": ["前台", "招商顾问"]},
+          "minItems": 2, "maxItems": 2
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["step_id", "name", "responsible_role", "deadline",
+                     "required_output", "skip_condition"],
+        "properties": {
+          "step_id": {"type": "string", "pattern": "^step-0[1-9]$"},
+          "name": {"type": "string", "minLength": 2},
+          "responsible_role": {"enum": ["前台", "招商顾问"]},
+          "deadline": {"type": "string", "minLength": 4},
+          "sla_hours": {"type": ["integer", "null"], "minimum": 1},
+          "reminder_offset_ratio": {"type": ["number", "null"],
+                                    "minimum": 0, "maximum": 1},
+          "required_output": {"type": "string", "minLength": 8},
+          "skip_condition": {"type": "string", "minLength": 2}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"step_id": {"const": "step-06"}}},
+            "then": {"properties": {"sla_hours": {"const": 24}}}
+          },
+          {
+            "if": {"properties": {"step_id": {"const": "step-07"}}},
+            "then": {"properties": {"sla_hours": {"const": 48}}}
+          },
+          {
+            "if": {"properties": {"sla_hours": {"type": "integer"}}},
+            "then": {"properties": {"reminder_offset_ratio": {"const": 0.8}}}
+          }
+        ]
+      }
+    }
+  }
+}

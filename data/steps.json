@@ -1,0 +1,81 @@
+{
+  "sop": {
+    "sop_id": "SOP-RECEPTION-001",
+    "name": "招商接待与参观",
+    "version": "1.0",
+    "scope_note": "覆盖线索预约参观到参观结束后的方案发送全流程。所有岗位、站点、数值均为虚构示意，不含任何真实人员、企业或客户名称。",
+    "roles": ["前台", "招商顾问"]
+  },
+  "steps": [
+    {
+      "step_id": "step-01",
+      "name": "线索预约参观",
+      "responsible_role": "招商顾问",
+      "deadline": "线索到达后 1 个工作日内确认参观时段",
+      "sla_hours": 24,
+      "reminder_offset_ratio": 0.8,
+      "required_output": "预约记录：线索 ID、参观时段、参观人数、对接人、联系方式",
+      "skip_condition": "无（流程入口步骤）"
+    },
+    {
+      "step_id": "step-02",
+      "name": "前一天确认",
+      "responsible_role": "前台",
+      "deadline": "参观日前一天 17:00 前",
+      "sla_hours": null,
+      "reminder_offset_ratio": null,
+      "required_output": "确认结果记录（已确认 / 改期 / 取消）并同步预约日历",
+      "skip_condition": "未接听：次日到访登记环节当場重复确认；两次未接听且未到访，按 no-show 关闭本次预约并转回招商顾问再预约"
+    },
+    {
+      "step_id": "step-03",
+      "name": "到访登记",
+      "responsible_role": "前台",
+      "deadline": "访客到达时当场完成",
+      "sla_hours": null,
+      "reminder_offset_ratio": null,
+      "required_output": "到访登记表（访客最少必要信息：姓名、单位名称、联系电话、随行人数、被访招商顾问），其余信息一律不采集",
+      "skip_condition": "线上预约已带全最少必要字段的，登记环节仅核对并补录到场时间"
+    },
+    {
+      "step_id": "step-04",
+      "name": "参观",
+      "responsible_role": "招商顾问",
+      "deadline": "到访登记后立即开始，时长 30-40 分钟",
+      "sla_hours": null,
+      "reminder_offset_ratio": null,
+      "required_output": "按参观动线五站完成：前台 → 开放工位 → 独立办公室 → 共享空间 → 洽谈室；记录访客在各站点的关注点",
+      "skip_condition": "访客时间明显受限时压缩为洽谈室直达动线，站点讲解要点并入 step-05 需求访谈"
+    },
+    {
+      "step_id": "step-05",
+      "name": "需求访谈",
+      "responsible_role": "招商顾问",
+      "deadline": "参观结束后当日衔接进行（间隔不超过 30 分钟）",
+      "sla_hours": null,
+      "reminder_offset_ratio": null,
+      "required_output": "按《需求访谈提纲》逐项记录（含 3 个资格淘汰探针的结果），标注回填的 CRM 字段",
+      "skip_condition": "访客明确拒绝访谈时，仅记录拒绝原因，直接进入 step-06"
+    },
+    {
+      "step_id": "step-06",
+      "name": "录入拜访纪要与下一步",
+      "responsible_role": "招商顾问",
+      "deadline": "参观结束后 24 小时内",
+      "sla_hours": 24,
+      "reminder_offset_ratio": 0.8,
+      "required_output": "拜访纪要（参观关注点、需求要点、下一步动作与负责人）录入 CRM 线索跟进记录",
+      "skip_condition": "no-show 时改为记录未到访原因与再预约计划，时限同为 24 小时"
+    },
+    {
+      "step_id": "step-07",
+      "name": "发送方案",
+      "responsible_role": "招商顾问",
+      "deadline": "参观结束后 48 小时内",
+      "sla_hours": 48,
+      "reminder_offset_ratio": 0.8,
+      "required_output": "定制方案（空间与服务组合、报价框架）发送访客并登记发送记录与送达确认",
+      "skip_condition": "step-05 资格淘汰探针命中时，发送标准化资料替代定制方案，并在纪要中标注命中原因"
+    }
+  ]
+}
